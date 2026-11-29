@@ -1,4 +1,4 @@
-const CACHE = 'plagscan-v1';
+const CACHE = 'raw-app-v1';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'manifest.json', 'icon.svg'])));
 });
