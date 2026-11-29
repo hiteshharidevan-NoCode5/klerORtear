@@ -1,4 +1,4 @@
-name: Build RAW APK and ZIP
+name: Build klerORtear APK and ZIP
 
 on:
   push:
@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
 
 env:
-  APP_NAME: R.A.W.
-  APP_ID: com.hiteshharidevan.raw
-  RELEASE_NAME: RAW-v1.1.0
+  APP_NAME: klerORtear
+  APP_ID: com.hiteshharidevan.klerortear
+  RELEASE_NAME: klerORtear-v1.1.0
 
 jobs:
   build:
@@ -29,7 +29,7 @@ jobs:
           cd www && zip -r ../build_outputs/${{ env.RELEASE_NAME }}.zip ./*
       - name: Build APK
         run: |
-          printf '{"name":"raw-rite-after-write","version":"1.1.0"}' > package.json
+          printf '{"name":"klerortear","version":"1.1.0"}' > package.json
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "${{ env.APP_NAME }}" "${{ env.APP_ID }}" --web-dir www
           npx cap add android
