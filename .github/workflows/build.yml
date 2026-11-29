@@ -8,7 +8,7 @@ on:
 env:
   APP_NAME: klerORtear
   APP_ID: com.hiteshharidevan.klerortear
-  RELEASE_NAME: klerORtear-v1.1.0
+  RELEASE_NAME: klerORtear-v1.2.0
 
 jobs:
   build:

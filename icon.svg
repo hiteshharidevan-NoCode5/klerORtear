@@ -1,5 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f766e"/>
-  <path d="M160 128h144l64 64v192a32 32 0 0 1-32 32H160a32 32 0 0 1-32-32V160a32 32 0 0 1 32-32z" fill="none" stroke="#f8fafc" stroke-width="28" stroke-linejoin="round"/>
-  <path d="M192 256h128M192 320h88" stroke="#5eead4" stroke-width="28" stroke-linecap="round"/>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#042f2e" flood-opacity="0.35" />
+    </filter>
+  </defs>
+  <!-- Background: Entirely Transparent -->
+  <g filter="url(#shadow)">
+    <!-- Natural torn paper on the left (CL) -->
+    <path d="M120 180c-5-5-15 5-15 15v180c0 15 10 25 25 25h105c10 0 15-5 15-15v-5l-10-15 15-20-10-15 15-20-10-15 10-15-10-15 15-10-10-15 10-10c0-10-5-15-15-15H145c-15 0-20-5-25-10z" fill="#99f6e4" stroke="#042f2e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Natural torn paper on the right (EAR) -->
+    <path d="M255 240c5 5 10-5 10-5l10 15-15 10 10 15-10 15 10 15-10 15 10 15-15 20 10 15-15 20 10 5v5c0 10 5 15 15 15h105c15 0 25-10 25-25V185c0-15-10-25-25-25H275c-10 0-15 5-20 10" fill="#99f6e4" stroke="#042f2e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <!-- Handwriting text: "CL" -->
+    <path d="M145 270c0 20 15 30 30 20" fill="none" stroke="#042f2e" stroke-width="14" stroke-linecap="round"/>
+    <path d="M190 260v35h20" fill="none" stroke="#042f2e" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Handwriting text: "EAR" -->
+    <path d="M295 285h25v-10h-20v-10h20v-10h-25" fill="none" stroke="#042f2e" stroke-width="12" stroke-linecap="round"/>
+    <path d="M340 285v-35l25 35v-35" fill="none" stroke="#042f2e" stroke-width="12" stroke-linecap="round"/>
+    <path d="M380 285v-35c10-10 30 0 30 15c0 15-20 20-30 20" fill="none" stroke="#042f2e" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Left hand-drawn scissor loop -->
+    <circle cx="165" cy="140" r="22" fill="none" stroke="#0d9488" stroke-width="14"/>
+    <circle cx="165" cy="140" r="22" fill="none" stroke="#042f2e" stroke-width="6"/>
+
+    <!-- Right hand-drawn scissor loop -->
+    <circle cx="285" cy="120" r="22" fill="none" stroke="#0d9488" stroke-width="14"/>
+    <circle cx="285" cy="120" r="22" fill="none" stroke="#042f2e" stroke-width="6"/>
+
+    <!-- Intersecting shear blades & pivot -->
+    <path d="M165 140 L310 215" fill="none" stroke="#115e59" stroke-width="16" stroke-linecap="round"/>
+    <path d="M165 140 L310 215" fill="none" stroke="#042f2e" stroke-width="6" stroke-linecap="round"/>
+
+    <path d="M285 120 L155 240" fill="none" stroke="#115e59" stroke-width="16" stroke-linecap="round"/>
+    <path d="M285 120 L155 240" fill="none" stroke="#042f2e" stroke-width="6" stroke-linecap="round"/>
+    
+    <!-- Pivot screw -->
+    <circle cx="215" cy="165" r="8" fill="#5eead4" stroke="#042f2e" stroke-width="4"/>
+  </g>
 </svg>
