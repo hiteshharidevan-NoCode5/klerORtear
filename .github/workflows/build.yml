@@ -29,7 +29,7 @@ jobs:
           cd www && zip -r ../build_outputs/${{ env.RELEASE_NAME }}.zip ./*
       - name: Build APK
         run: |
-          printf '{"name":"raw-rite-after-write","version":"1.0.0"}' > package.json
+          printf '{"name":"raw-rite-after-write","version":"1.1.0"}' > package.json
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "${{ env.APP_NAME }}" "${{ env.APP_ID }}" --web-dir www
           npx cap add android
