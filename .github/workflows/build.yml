@@ -26,18 +26,25 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
       - name: Package ZIP
         run: |
-          mkdir -p www build_outputs assets
+          mkdir -p www build_outputs
           cp index.html manifest.json sw.js icon.svg www/
           cd www && zip -r ../build_outputs/${{ env.RELEASE_NAME }}.zip ./*
-      - name: Build APK with Custom Icon
+      - name: Build APK with Custom Transparent Icon
         run: |
-          rsvg-convert -w 1024 -h 1024 icon.svg -o assets/icon-only.png
-          cp assets/icon-only.png assets/icon-foreground.png
           printf '{"name":"klerortear","version":"1.2.1"}' > package.json
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "${{ env.APP_NAME }}" "${{ env.APP_ID }}" --web-dir www
           npx cap add android
-          npx capacitor-assets generate --android --iconBackgroundColor '#00000000' --iconBackgroundColorDark '#00000000'
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          rsvg-convert -w 48 -h 48 icon.svg -o android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          rsvg-convert -w 72 -h 72 icon.svg -o android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          rsvg-convert -w 96 -h 96 icon.svg -o android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          rsvg-convert -w 144 -h 144 icon.svg -o android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          rsvg-convert -w 192 -h 192 icon.svg -o android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            cp android/app/src/main/res/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
+            cp android/app/src/main/res/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png
+          done
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
