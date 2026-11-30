@@ -6,7 +6,7 @@ on:
 env:
   APP_NAME: klerORtear
   APP_ID: com.hiteshharidevan.klerortear
-  RELEASE_NAME: klerORtear-v1.2.5
+  RELEASE_NAME: klerORtear-v1.2.7
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,7 +25,7 @@ jobs:
           cp index.html manifest.json sw.js icon.svg www/
           cd www && zip -r ../build_outputs/${{ env.RELEASE_NAME }}.zip ./*
       - run: |
-          printf '{"name":"klerortear","version":"1.2.5"}' > package.json
+          printf '{"name":"klerortear","version":"1.2.7"}' > package.json
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "${{ env.APP_NAME }}" "${{ env.APP_ID }}" --web-dir www
           npx cap add android
@@ -37,29 +37,7 @@ jobs:
             cp android/app/src/main/res/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
           done
           cp klerortear.keystore android/app/
-          cat << 'GRADLE' >> android/app/build.gradle
-
-          android {
-              defaultConfig {
-                  versionCode ${{ github.run_number }}
-                  versionName "1.2.5"
-              }
-              signingConfigs {
-                  release {
-                      storeFile file("klerortear.keystore")
-                      storePassword "klerortear123"
-                      keyAlias "klerortear"
-                      keyPassword "klerortear123"
-                  }
-              }
-              buildTypes {
-                  release {
-                      signingConfig signingConfigs.release
-                      minifyEnabled false
-                  }
-              }
-          }
-          GRADLE
+          printf '\nandroid {\n  defaultConfig { versionCode %s; versionName "1.2.7" }\n  signingConfigs { release { storeFile file("klerortear.keystore"); storePassword "klerortear123"; keyAlias "klerortear"; keyPassword "klerortear123" } }\n  buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }\n}\n' "${{ github.run_number }}" >> android/app/build.gradle
           cd android && chmod +x gradlew && ./gradlew assembleRelease
           cp app/build/outputs/apk/release/app-release.apk ../build_outputs/${{ env.RELEASE_NAME }}.apk
       - uses: actions/upload-artifact@v4
