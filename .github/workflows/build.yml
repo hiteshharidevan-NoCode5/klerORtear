@@ -8,7 +8,7 @@ on:
 env:
   APP_NAME: klerORtear
   APP_ID: com.hiteshharidevan.klerortear
-  RELEASE_NAME: klerORtear-v1.2.0
+  RELEASE_NAME: klerORtear-v1.2.1
 
 jobs:
   build:
@@ -22,17 +22,22 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
+      - name: Install SVG converter
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
       - name: Package ZIP
         run: |
-          mkdir -p www build_outputs
+          mkdir -p www build_outputs assets
           cp index.html manifest.json sw.js icon.svg www/
           cd www && zip -r ../build_outputs/${{ env.RELEASE_NAME }}.zip ./*
-      - name: Build APK
+      - name: Build APK with Custom Icon
         run: |
-          printf '{"name":"klerortear","version":"1.1.0"}' > package.json
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          rsvg-convert -w 1024 -h 1024 icon.svg -o assets/icon-only.png
+          cp assets/icon-only.png assets/icon-foreground.png
+          printf '{"name":"klerortear","version":"1.2.1"}' > package.json
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets
           npx cap init "${{ env.APP_NAME }}" "${{ env.APP_ID }}" --web-dir www
           npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#00000000' --iconBackgroundColorDark '#00000000'
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
