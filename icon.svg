@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <g transform="translate(-112, -108) scale(1.45)">
+  <g transform="translate(8, 12) scale(0.96)">
     <!-- Natural torn paper on the left (CL) -->
     <path d="M120 180c-5-5-15 5-15 15v180c0 15 10 25 25 25h105c10 0 15-5 15-15v-5l-10-15 15-20-10-15 15-20-10-15 10-15-10-15 15-10-10-15 10-10c0-10-5-15-15-15H145c-15 0-20-5-25-10z" fill="#99f6e4" stroke="#042f2e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
     

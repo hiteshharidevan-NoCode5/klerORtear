@@ -6,7 +6,7 @@ on:
 env:
   APP_NAME: klerORtear
   APP_ID: com.hiteshharidevan.klerortear
-  RELEASE_NAME: klerORtear-v1.2.3
+  RELEASE_NAME: klerORtear-v1.2.4
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,7 +25,7 @@ jobs:
           cp index.html manifest.json sw.js icon.svg www/
           cd www && zip -r ../build_outputs/${{ env.RELEASE_NAME }}.zip ./*
       - run: |
-          printf '{"name":"klerortear","version":"1.2.3"}' > package.json
+          printf '{"name":"klerortear","version":"1.2.4"}' > package.json
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "${{ env.APP_NAME }}" "${{ env.APP_ID }}" --web-dir www
           npx cap add android
@@ -38,7 +38,7 @@ jobs:
           done
           cp klerortear.keystore android/app/
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/g" android/app/build.gradle
-          sed -i 's/versionName "1.0"/versionName "1.2.3"/g' android/app/build.gradle
+          sed -i 's/versionName "1.0"/versionName "1.2.4"/g' android/app/build.gradle
           sed -i 's/signingConfig signingConfigs.debug/signingConfig signingConfigs.release/g' android/app/build.gradle
           sed -i '/buildTypes {/i signingConfigs { release { storeFile file("klerortear.keystore"); storePassword "klerortear123"; keyAlias "klerortear"; keyPassword "klerortear123" } }' android/app/build.gradle
           cd android && chmod +x gradlew && ./gradlew assembleDebug
