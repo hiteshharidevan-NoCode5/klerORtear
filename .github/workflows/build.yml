@@ -1,15 +1,12 @@
 name: Build klerORtear APK and ZIP
-
 on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
-
 env:
   APP_NAME: klerORtear
   APP_ID: com.hiteshharidevan.klerortear
-  RELEASE_NAME: klerORtear-v1.2.1
-
+  RELEASE_NAME: klerORtear-v1.2.2
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,35 +19,26 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '21'
-      - name: Install SVG converter
-        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
-      - name: Package ZIP
-        run: |
+      - run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+      - run: |
           mkdir -p www build_outputs
           cp index.html manifest.json sw.js icon.svg www/
           cd www && zip -r ../build_outputs/${{ env.RELEASE_NAME }}.zip ./*
-      - name: Build APK with Custom Transparent Icon
-        run: |
-          printf '{"name":"klerortear","version":"1.2.1"}' > package.json
+      - run: |
+          printf '{"name":"klerortear","version":"1.2.2"}' > package.json
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "${{ env.APP_NAME }}" "${{ env.APP_ID }}" --web-dir www
           npx cap add android
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          rsvg-convert -w 48 -h 48 icon.svg -o android/app/src/main/res/mipmap-mdpi/ic_launcher.png
-          rsvg-convert -w 72 -h 72 icon.svg -o android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-          rsvg-convert -w 96 -h 96 icon.svg -o android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-          rsvg-convert -w 144 -h 144 icon.svg -o android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-          rsvg-convert -w 192 -h 192 icon.svg -o android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+          sed -i 's/#[0-9a-fA-F]\{6\}/#042f2e/g' android/app/src/main/res/values/ic_launcher_background.xml || true
+          for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${s%%:*}; px=${s##*:}; fg=$((px * 9 / 4))
+            rsvg-convert -w $fg -h $fg icon.svg -o android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png
+            rsvg-convert -b "#042f2e" -w $px -h $px icon.svg -o android/app/src/main/res/mipmap-$d/ic_launcher.png
             cp android/app/src/main/res/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png
-            cp android/app/src/main/res/mipmap-$d/ic_launcher.png android/app/src/main/res/mipmap-$d/ic_launcher_foreground.png
           done
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk ../build_outputs/${{ env.RELEASE_NAME }}.apk
-      - name: Upload Artifacts
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.RELEASE_NAME }}-bundle
           path: |
